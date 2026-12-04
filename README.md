@@ -1,6 +1,6 @@
 # minicloud-open-webui
 
-[![CI](https://github.com/andrelair-platform/minicloud-open-webui/actions/workflows/ci.yml/badge.svg)](https://github.com/andrelair-platform/minicloud-open-webui/actions/workflows/ci.yml)
+[![CI](https://github.com/KanmegneTabouguie/minicloud-open-webui/actions/workflows/ci.yml/badge.svg)](https://github.com/KanmegneTabouguie/minicloud-open-webui/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Open WebUI](https://img.shields.io/badge/Open%20WebUI-0.9.4-orange)](https://github.com/open-webui/open-webui)
 [![Supply chain: cosign](https://img.shields.io/badge/supply%20chain-cosign%20signed-green)](https://github.com/sigstore/cosign)
@@ -128,7 +128,7 @@ ArgoCD (open-webui app) → rolling update in ai namespace
 ### Build locally
 
 ```bash
-git clone https://github.com/andrelair-platform/minicloud-open-webui.git
+git clone https://github.com/KanmegneTabouguie/minicloud-open-webui.git
 cd minicloud-open-webui
 
 # Inject the minicloud CA at build time (never committed to the repo)
@@ -186,7 +186,9 @@ push to main
 
 ### Required secrets
 
-All 7 secrets are **org-level on `andrelair-platform`** (visibility: all). New repos inherit them automatically — no per-repo secret setup.
+> **This public mirror runs a standalone lint CI** (hadolint + Python compile). The full build →
+> ghcr → Trivy → cosign/SBOM → GitOps-bump pipeline described below ran on the platform org and used
+> the secrets listed here (kept for reference):
 
 | Secret | Purpose |
 |---|---|
@@ -260,4 +262,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for branch conventions, commit style, loc
 
 ## License
 
-[MIT](LICENSE) © andrelair-platform
+[MIT](LICENSE) © André Yvan Kanmegne Tabouguie
